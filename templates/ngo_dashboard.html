@@ -1,0 +1,157 @@
+<!-- templates/ngo_dashboard.html -->
+{% extends 'base.html' %}
+
+{% block title %}NGO Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    body {
+  background-color: #f7fafd;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Dashboard Container */
+.container {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* Card Customization */
+.card {
+  border: none;
+  border-radius: 20px;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Title Style */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #444;
+}
+
+/* Button Styling */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 10px 20px;
+}
+
+/* Specific Button Colors for Harmony */
+.btn-primary {
+  background-color: #4a90e2;
+  border: none;
+}
+
+.btn-success {
+  background-color: #27ae60;
+  border: none;
+}
+
+.btn-warning {
+  background-color: #f39c12;
+  border: none;
+}
+
+.btn-info {
+  background-color: #00bcd4;
+  border: none;
+}
+
+/* Center Title with Emoji */
+h2.text-center {
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+</style>
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">🌟 NGO Dashboard</h2>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <!-- View Incoming Donations -->
+    <div class="col">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">📦 View Incoming Donations</h5>
+          <p class="card-text">Check the list of newly submitted donations from registered donors, including quantity, type, and urgency.</p>
+          <a href="{{ url_for('donation_history') }}" class="btn btn-primary">View Donations</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accept/Reject Pickup -->
+    <div class="donation-alert alert alert-info">
+  <h5>New Donation Available!</h5>
+  <p>15kg prepared meals (2km away)</p>
+  <p>Available until: Today, 7PM</p>
+  <div class="d-flex gap-2">
+    <button class="btn btn-success" onclick="acceptDonation('123')">
+      <i class="fas fa-check"></i> Accept Pickup
+    </button>
+    <button class="btn btn-outline-secondary" onclick="declineDonation('123')">
+      <i class="fas fa-times"></i> Decline
+    </button>
+  </div>
+</div>
+
+<script>
+function acceptDonation(donationId) {
+  fetch(`/accept_donation/${donationId}`, {
+    method: 'PATCH',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ngo_id: 'current_ngo_id'})
+  })
+  .then(response => {
+    if(response.ok) {
+      showAlert('success', 'Pickup scheduled successfully!');
+      updateNgoDashboard();
+    }
+  });
+}
+</script>
+    <!-- Track Donor Location -->
+    <div class="col">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">🗺️ Track Donor Location</h5>
+          <p class="card-text">Use our integrated location service to view the donor’s live location for smoother pickups.</p>
+          <a href="{{ url_for('track_donors') }}" class="btn btn-warning">Track Locations</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Donor or Volunteer -->
+    <div class="col">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">💬 Contact Donors & Volunteers</h5>
+          <p class="card-text">Send messages or contact registered users to coordinate pickups or resolve queries.</p>
+          <a href="{{ url_for('contact_users') }}" class="btn btn-info">Open Contact Panel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

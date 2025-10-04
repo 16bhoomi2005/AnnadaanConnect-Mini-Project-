@@ -1,0 +1,62 @@
+<!-- schedule_pickup.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schedule Pickup | FeedConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .form-card {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .btn-teal {
+      background-color: #007b5e;
+      color: white;
+    }
+    .btn-teal:hover {
+      background-color: #064e3b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h3 class="mb-4 text-center">📦 Schedule Pickup</h3>
+      <form action="{{ url_for('schedule_pickup') }}" method="POST">
+        <div class="mb-3">
+          <label for="pickup_date" class="form-label">Pickup Date</label>
+          <input type="date" id="pickup_date" name="pickup_date" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="pickup_time" class="form-label">Pickup Time</label>
+          <input type="time" id="pickup_time" name="pickup_time" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="ngo" class="form-label">Select NGO</label>
+          <select id="ngo" name="ngo" class="form-select" required>
+            <option value="">-- Choose NGO --</option>
+            <option value="Helping Hands">Helping Hands</option>
+            <option value="Robin Hood Army">Robin Hood Army</option>
+            <option value="Food For All">Food For All</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="special_notes" class="form-label">Special Notes</label>
+          <textarea id="special_notes" name="special_notes" class="form-control" rows="3" placeholder="E.g. Call on arrival, avoid spicy food, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-teal w-100">Schedule Pickup</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

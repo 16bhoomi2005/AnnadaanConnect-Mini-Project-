@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share My Location | FeedConnect</title>
+  <script>
+    function shareLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function (position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            document.getElementById("status").innerText = `📍 Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+
+            // Send to your backend (placeholder - real endpoint needed)
+            fetch('/submit_location', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ latitude: lat, longitude: lng })
+            })
+            .then(response => response.text())
+            .then(data => {
+              document.getElementById("confirmation").innerText = "✅ Location shared with NGO securely.";
+            })
+            .catch(error => {
+              document.getElementById("confirmation").innerText = "❌ Failed to share location.";
+              console.error(error);
+            });
+          },
+          function () {
+            document.getElementById("status").innerText = "❌ Location access denied.";
+          }
+        );
+      } else {
+        document.getElementById("status").innerText = "❌ Geolocation is not supported.";
+      }
+    }
+
+    window.onload = shareLocation;
+  </script>
+</head>
+<body>
+
+  <h2>🔄 Sharing My Live Location...</h2>
+  <p id="status">Waiting for access...</p>
+  <p id="confirmation"></p>
+
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard - AnnaConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --teal: #007b5e;
+      --teal-dark: #064e3b;
+      --teal-light: #d1fae5;
+      --teal-gradient: linear-gradient(135deg, #007b5e 0%, #064e3b 100%);
+      --orange: #f97316;
+      --orange-light: #ffedd5;
+      --shadow: 0 8px 30px rgba(0, 123, 94, 0.08);
+      --shadow-hover: 0 15px 40px rgba(0, 123, 94, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .dashboard-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 123, 94, 0.1);
+      box-shadow: 0 2px 20px rgba(0, 123, 94, 0.05);
+    }
+
+    .logo-container {
+      background: var(--teal-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Stat Cards */
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 123, 94, 0.1);
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--teal-gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-card h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: var(--teal-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .food-type-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--teal-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Action Buttons */
+    .btn-teal {
+      background: var(--teal-gradient);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 123, 94, 0.2);
+    }
+
+    .btn-teal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 123, 94, 0.3);
+    }
+
+    .btn-outline-teal {
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-teal:hover {
+      background: var(--teal);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Donation Cards */
+    .donation-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 123, 94, 0.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .donation-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Status Badges */
+    .status-pending { 
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #92400e;
+      border: 1px solid #fbbf24;
+    }
+    .status-scheduled { 
+      background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);
+      color: #1e40af;
+      border: 1px solid #60a5fa;
+    }
+    .status-collected { 
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+
+    /* Map Styles */
+    #impactMap {
+      height: 280px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 123, 94, 0.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .custom-marker {
+      background: var(--teal-gradient);
+      border: 3px solid white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      box-shadow: 0 4px 12px rgba(0, 123, 94, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-marker i {
+      color: white;
+      font-size: 10px;
+    }
+
+    /* Avatar and Icons */
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--teal-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .collector-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Network Status */
+    .network-status {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    .online { background: #10b981; }
+    .idle { background: #f59e0b; }
+    .offline { background: #ef4444; }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-header {
+      background: var(--teal-gradient);
+      color: white;
+      border-radius: 20px 20px 0 0 !important;
+      padding: 1.5rem;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .stat-card h3 {
+        font-size: 2rem;
+      }
+      
+      .food-type-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+      
+      #impactMap {
+        height: 200px;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--teal-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- Enhanced Header -->
+  <header class="dashboard-header py-3 mb-4 sticky-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <div class="logo-container me-3">
+            <i class="fas fa-utensils fs-2"></i>
+          </div>
+          <div>
+            <h1 class="h4 fw-bold mb-0 text-teal">
+              Anna<span class="text-teal-dark">Connect</span>
+            </h1>
+            <small class="text-muted">Donor Portal</small>
+          </div>
+        </div>
+        
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-none d-md-flex align-items-center bg-teal-light px-3 py-2 rounded-pill">
+            <span class="network-status online"></span>
+            <small class="text-teal-dark fw-medium">Live Updates</small>
+          </div>
+          
+          <div class="dropdown">
+            <button class="btn btn-light rounded-pill dropdown-toggle d-flex align-items-center gap-2" 
+                    type="button" data-bs-toggle="dropdown">
+              <div class="avatar-circle">
+                {{ user.name[0]|upper }}
+              </div>
+              <span class="d-none d-md-inline fw-medium">{{ user.name }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3">
+              <li class="px-3 py-2 border-bottom">
+                <div class="d-flex align-items-center">
+                  <div class="avatar-circle me-3">{{ user.name[0]|upper }}</div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">{{ user.name }}</h6>
+                    <small class="text-muted">{{ user.email }}</small>
+                  </div>
+                </div>
+              </li>
+              <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="/settings"><i class="fas fa-cog me-2"></i>Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-danger" href="/logout">
+                  <i class="fas fa-sign-out-alt me-2"></i> Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container pb-5">
+    <!-- Animated Stats Section -->
+    <div class="row mb-5 g-4">
+      <div class="col-md-3 fade-in-up" style="animation-delay: 0.1s;">
+        <div class="stat-card p-4 h-100 text-center">
+          <div class="food-type-icon mx-auto mb-3">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3 class="mb-2">{{ stats.total_donations }}</h3>
+          <h6 class="text-muted mb-0">Total Donations</h6>
+          <div class="mt-3">
+            <small class="text-success">
+              <i class="fas fa-arrow-up me-1"></i>+12% this month
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 fade-in-up" style="animation-delay: 0.2s;">
+        <div class="stat-card p-4 h-100 text-center">
+          <div class="food-type-icon mx-auto mb-3">
+            <i class="fas fa-utensil-spoon"></i>
+          </div>
+          <h3 class="mb-2">{{ stats.meals_provided }}</h3>
+          <h6 class="text-muted mb-0">Meals Provided</h6>
+          <div class="mt-3">
+            <small class="text-success">
+              <i class="fas fa-users me-1"></i>~{{ (stats.meals_provided / 30)|round }} people/day
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 fade-in-up" style="animation-delay: 0.3s;">
+        <div class="stat-card p-4 h-100 text-center">
+          <div class="food-type-icon mx-auto mb-3">
+            <i class="fas fa-weight-hanging"></i>
+          </div>
+          <h3 class="mb-2">{{ stats.food_saved_kg }}kg</h3>
+          <h6 class="text-muted mb-0">Food Saved</h6>
+          <div class="mt-3">
+            <small class="text-success">
+              <i class="fas fa-leaf me-1"></i>Carbon footprint reduced
+            </small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 fade-in-up" style="animation-delay: 0.4s;">
+        <div class="stat-card p-4 h-100 text-center">
+          <div class="food-type-icon mx-auto mb-3">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3 class="mb-2">{{ stats.active_pickups }}</h3>
+          <h6 class="text-muted mb-0">Active Pickups</h6>
+          <div class="mt-3">
+            <small class="text-primary">
+              <i class="fas fa-clock me-1"></i>{{ stats.active_pickups }} scheduled today
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Action Buttons -->
+    <div class="card mb-5 fade-in-up" style="animation-delay: 0.5s;">
+      <div class="card-header text-center">
+        <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+      </div>
+      <div class="card-body p-4">
+        <div class="row g-3">
+          <div class="col-md-3 col-6">
+            <a href="/donate" class="btn btn-teal w-100 py-3 d-flex flex-column align-items-center">
+              <i class="fas fa-plus-circle fs-2 mb-2"></i>
+              <span class="fw-semibold">New Donation</span>
+            </a>
+          </div>
+          <div class="col-md-3 col-6">
+            <a href="#" class="btn btn-outline-teal w-100 py-3 d-flex flex-column align-items-center">
+              <i class="fas fa-calendar-alt fs-2 mb-2"></i>
+              <span class="fw-semibold">Schedule Pickup</span>
+            </a>
+          </div>
+          <div class="col-md-3 col-6">
+            <a href="#" class="btn btn-outline-teal w-100 py-3 d-flex flex-column align-items-center">
+              <i class="fas fa-map-marker-alt fs-2 mb-2"></i>
+              <span class="fw-semibold">Track Pickup</span>
+            </a>
+          </div>
+          <div class="col-md-3 col-6">
+            <a href="#" class="btn btn-outline-teal w-100 py-3 d-flex flex-column align-items-center">
+              <i class="fas fa-chart-line fs-2 mb-2"></i>
+              <span class="fw-semibold">Analytics</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Recent Donations -->
+      <div class="col-lg-8">
+        <div class="card mb-4 fade-in-up" style="animation-delay: 0.6s;">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Donations</h5>
+            <a href="/donation_history" class="btn btn-sm btn-outline-teal">View All</a>
+          </div>
+          <div class="card-body p-0">
+            {% if recent_donations %}
+              <div class="list-group list-group-flush">
+                {% for donation in recent_donations %}
+                  <div class="list-group-item donation-card p-4 border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-3">
+                          <div class="food-type-icon me-3">
+                            <i class="fas fa-{{ donation.food_type|lower|replace(' ', '-') }}"></i>
+                          </div>
+                          <div>
+                            <h6 class="fw-bold mb-1 text-teal-dark">{{ donation.food_type }}</h6>
+                            <small class="text-muted">
+                              <i class="fas fa-clock me-1"></i>{{ donation.created_at }}
+                            </small>
+                          </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mb-3 ps-5">
+                          <span class="badge bg-light text-dark px-3 py-2 rounded-pill">
+                            <i class="fas fa-weight-hanging me-1"></i> {{ donation.quantity }} kg
+                          </span>
+                          <span class="badge bg-light text-dark px-3 py-2 rounded-pill">
+                            <i class="fas fa-utensils me-1"></i> {{ donation.portions }} portions
+                          </span>
+                          {% if donation.ngo_name %}
+                          <span class="badge bg-teal-light text-teal-dark px-3 py-2 rounded-pill">
+                            <i class="fas fa-hands-helping me-1"></i> {{ donation.ngo_name }}
+                          </span>
+                          {% endif %}
+                        </div>
+                      </div>
+                      <div class="text-end">
+                        <span class="badge rounded-pill px-3 py-2 status-{{ donation.status|lower }} fw-medium">
+                          <i class="fas fa-{{ 
+                            'clock' if donation.status == 'pending' 
+                            else 'check-circle' if donation.status == 'collected' 
+                            else 'truck' 
+                          }} me-1"></i>
+                          {{ donation.status }}
+                        </span>
+                        {% if donation.status == 'pending' %}
+                        <div class="mt-3">
+                          <form method="post" action="/api/donations/{{ donation.donation_id }}/cancel" 
+                                onsubmit="return confirm('Are you sure you want to cancel this donation?')">
+                            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" type="submit">
+                              <i class="fas fa-times me-1"></i> Cancel
+                            </button>
+                          </form>
+                        </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-center py-5">
+                <i class="fas fa-utensils fa-4x text-muted mb-4"></i>
+                <h5 class="text-muted mb-3">No donations yet</h5>
+                <p class="text-muted mb-4">Start making a difference with your first donation</p>
+                <a href="/donate" class="btn btn-teal btn-lg rounded-pill px-4">
+                  <i class="fas fa-plus me-2"></i>Make First Donation
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="col-lg-4">
+        <!-- Upcoming Pickups -->
+        <div class="card mb-4 fade-in-up" style="animation-delay: 0.7s;">
+          <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-truck me-2"></i>Upcoming Pickups</h5>
+          </div>
+          <div class="card-body">
+            {% if upcoming_pickups %}
+              <div class="list-group list-group-flush">
+                {% for pickup in upcoming_pickups %}
+                  <div class="list-group-item border-0 px-0 py-3">
+                    <div class="d-flex align-items-center">
+                      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" 
+                           class="collector-avatar me-3">
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1 text-teal-dark">{{ pickup.ngo_name }}</h6>
+                        <small class="text-muted d-block mb-2">{{ pickup.food_type }}</small>
+                        <div class="d-flex align-items-center">
+                          <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill me-2">
+                            <i class="fas fa-clock me-1"></i> {{ pickup.scheduled_time }}
+                          </span>
+                          <span class="network-status online"></span>
+                          <small class="text-muted">ETA: 15min</small>
+                        </div>
+                      </div>
+                      <button class="btn btn-sm btn-outline-teal rounded-pill">
+                        <i class="fas fa-comment"></i>
+                      </button>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-center py-4 text-muted">
+                <i class="fas fa-truck fa-2x mb-3"></i>
+                <p class="mb-0">No upcoming pickups scheduled</p>
+              </div>
+            {% endif %}
+            <div class="text-center mt-3">
+              <a href="/schedule" class="btn btn-sm btn-outline-teal w-100 rounded-pill">
+                <i class="fas fa-plus me-1"></i> Schedule New Pickup
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Map -->
+        <div class="card mb-4 fade-in-up" style="animation-delay: 0.8s;">
+          <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-map-marked-alt me-2"></i>Your Impact Map</h5>
+          </div>
+          <div class="card-body p-0">
+            <div id="impactMap"></div>
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="fw-bold mb-0" id="locationCount">{{ recent_donations|length }} Locations</h6>
+                  <small class="text-muted">Where your food made an impact</small>
+                </div>
+                <button class="btn btn-sm btn-teal rounded-pill" onclick="resetMapView()">
+                  <i class="fas fa-sync-alt me-1"></i> Reset View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="card fade-in-up" style="animation-delay: 0.9s;">
+          <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Donation Tips</h5>
+          </div>
+          <div class="card-body">
+            <div class="alert alert-teal border-0 rounded-3 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-sun fs-4 text-teal me-3"></i>
+                <div>
+                  <strong class="text-teal-dark">Hot weather tip:</strong>
+                  <p class="mb-0 text-teal-dark">Schedule pickups in the morning for perishable items</p>
+                </div>
+              </div>
+            </div>
+            <div class="list-group list-group-flush">
+              <div class="list-group-item border-0 px-0 py-2 d-flex align-items-center">
+                <span class="badge-teal badge rounded-circle d-flex align-items-center justify-content-center me-3" 
+                      style="width: 32px; height: 32px;">
+                  <i class="fas fa-check"></i>
+                </span>
+                <span class="fw-medium">Package items in leak-proof containers</span>
+              </div>
+              <div class="list-group-item border-0 px-0 py-2 d-flex align-items-center">
+                <span class="badge-teal badge rounded-circle d-flex align-items-center justify-content-center me-3" 
+                      style="width: 32px; height: 32px;">
+                  <i class="fas fa-check"></i>
+                </span>
+                <span class="fw-medium">Clearly label allergens</span>
+              </div>
+              <div class="list-group-item border-0 px-0 py-2 d-flex align-items-center">
+                <span class="badge-teal badge rounded-circle d-flex align-items-center justify-content-center me-3" 
+                      style="width: 32px; height: 32px;">
+                  <i class="fas fa-check"></i>
+                </span>
+                <span class="fw-medium">Keep refrigerated items chilled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Footer -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-utensils fa-2x text-teal-light me-3"></i>
+            <h4 class="text-white mb-0">AnnaConnect</h4>
+          </div>
+          <p class="text-light mb-4">Connecting surplus food with those in need since 2018. Together, we're reducing food waste and fighting hunger.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-teal-light rounded-circle p-2">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="btn btn-teal-light rounded-circle p-2">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="btn btn-teal-light rounded-circle p-2">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h6 class="text-white mb-3">For Donors</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">How it works</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Donation guidelines</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Tax benefits</a></li>
+            <li><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h6 class="text-white mb-3">About</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Our mission</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Team</a></li>
+            <li class="mb-2"><a href="#" class="text-light text-decoration-none">Partners</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 mb-4">
+          <h6 class="text-white mb-3">Stay Updated</h6>
+          <p class="text-light mb-3">Subscribe to our newsletter for tips and updates.</p>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control rounded-pill" placeholder="Your email" style="border: none;">
+            <button class="btn btn-teal rounded-pill px-4" type="button">Subscribe</button>
+          </div>
+          <p class="text-light mb-0 small">© 2024 AnnaConnect. Making the world better, one meal at a time.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize Leaflet Map
+      const impactMap = L.map('impactMap').setView([20.5937, 78.9629], 5);
+      
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(impactMap);
+
+      // Add sample markers (replace with actual data)
+      const locations = [
+        { lat: 28.6139, lng: 77.2090, name: "Delhi Donation" },
+        { lat: 19.0760, lng: 72.8777, name: "Mumbai Donation" },
+        { lat: 13.0827, lng: 80.2707, name: "Chennai Donation" }
+      ];
+
+      locations.forEach(loc => {
+        L.marker([loc.lat, loc.lng])
+          .addTo(impactMap)
+          .bindPopup(`<b>${loc.name}</b><br>Your donation made an impact here!`);
+      });
+
+      // Reset map view function
+      window.resetMapView = function() {
+        impactMap.setView([20.5937, 78.9629], 5);
+      };
+
+      // Add smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

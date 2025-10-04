@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Complete NGO Profile{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="mb-4">NGO Verification Details</h3>
+          <form method="post" enctype="multipart/form-data">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">NGO Name</label>
+                <input type="text" name="organization_name" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Registration Number</label>
+                <input type="text" name="registration_number" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">PAN / Tax ID (optional)</label>
+                <input type="text" name="pan" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Contact Person Name</label>
+                <input type="text" name="contact_person_name" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Registered Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Registration Certificate (PDF/JPG)</label>
+                <input type="file" name="registration_certificate" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Contact Person ID (JPG/PDF)</label>
+                <input type="file" name="contact_person_id" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Submit for Verification</button>
+              <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

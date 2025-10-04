@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+{% block title %}Register | FeedConnect{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0">
+  <div class="row justify-content-center">
+    <div class="col-lg-14">
+      <div class="card shadow-lg overflow-hidden border-0">
+        <div class="row g-0">
+          <!-- Left Info Section -->
+    <div class="col-md-6 col-lg-6 d-flex align-items-stretch bg-gradient-teal text-white p-5">
+            <div class="d-flex flex-column w-100">  <!-- Added w-100 here -->
+              <div class="mb-4">
+                <h2 class="display-5 fw-bold mb-3 text-wrap"><span>Join Us</span></h2>  <!-- Added text-wrap -->
+                <p class="lead">Help bridge the gap between surplus food and those in need</p>
+              </div>
+              
+              <div class="features-list mt-4">
+                <div class="d-flex align-items-start mb-4">
+                  <div class="feature-icon me-3">
+                    <i class="fas fa-utensils fa-lg"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Reduce Food Waste</h5>
+                    <p class="small opacity-75 mb-0">Connect with local organizations</p>
+                  </div>
+                </div>
+                
+                <div class="d-flex align-items-start mb-4">
+                  <div class="feature-icon me-3">
+                    <i class="fas fa-hands-helping fa-lg"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Make an Impact</h5>
+                    <p class="small opacity-75 mb-0">Volunteer your time or resources</p>
+                  </div>
+                </div>
+                
+                <div class="d-flex align-items-start">
+                  <div class="feature-icon me-3">
+                    <i class="fas fa-users fa-lg"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Build Community</h5>
+                    <p class="small opacity-75 mb-0">Join a network of like-minded people</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-auto pt-4">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-shield-alt text-light-green"></i>
+                  </div>
+                  <div class="ms-3">
+                    <p class="small mb-0">Your information is securely protected</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Section -->
+    <div class="col-md-6 col-lg-6 bg-white p-5">
+            <div class="text-center mb-4">
+              <h3 class="fw-bold text-teal-dark">Create Your Account</h3>
+              <p class="text-muted">Select your role to get started</p>
+            </div>
+            
+            <form method="post" class="needs-validation" novalidate>
+              <!-- Role Selection - Updated with flex-wrap -->
+              <div class="mb-4">
+                <label class="form-label">I am joining as:</label>
+                <div class="d-flex flex-wrap gap-2 role-selector">  <!-- Added flex-wrap -->
+                  <input type="radio" class="btn-check" name="role" id="donor" value="donor" autocomplete="off" required>
+                  <label class="btn btn-outline-teal flex-grow-1" for="donor" style="min-width: 100px;">  <!-- Added min-width -->
+                    <i class="fas fa-utensils me-2"></i>Donor
+                  </label>
+                  
+                  <input type="radio" class="btn-check" name="role" id="ngo" value="ngo" autocomplete="off">
+                  <label class="btn btn-outline-teal flex-grow-1" for="ngo" style="min-width: 100px;">
+                    <i class="fas fa-hands-helping me-2"></i>NGO
+                  </label>
+                  
+                  <input type="radio" class="btn-check" name="role" id="volunteer" value="volunteer" autocomplete="off">
+                  <label class="btn btn-outline-teal flex-grow-1" for="volunteer" style="min-width: 100px;">
+                    <i class="fas fa-user me-2"></i>Volunteer
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Rest of your form remains the same -->
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="name" name="name" placeholder="Full Name" required>
+                <label for="name"><i class="fas fa-user me-2 text-teal"></i>Full Name</label>
+                <div class="invalid-feedback">
+                  Please provide your full name
+                </div>
+              </div>
+              
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" name="email" placeholder="Email address" required>
+                <label for="email"><i class="fas fa-envelope me-2 text-teal"></i>Email address</label>
+                <div class="invalid-feedback">
+                  Please provide a valid email
+                </div>
+              </div>
+              
+              <div class="form-floating mb-4 position-relative">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required
+                       pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}">
+                <label for="password"><i class="fas fa-lock me-2 text-teal"></i>Password</label>
+                <div class="invalid-feedback password-feedback">
+                  Must contain at least 8 characters with uppercase, lowercase, and numbers
+                </div>
+                <button type="button" class="btn btn-link position-absolute end-0 top-0 mt-3 me-2 text-teal toggle-password">
+                  <i class="far fa-eye"></i>
+                </button>
+              </div>
+              <div class="form-floating mb-4 position-relative">
+    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number"
+           pattern="[0-9]{10}" maxlength="10">
+    <label for="phone"><i class="fas fa-phone me-2 text-teal"></i>Phone Number</label>
+    <div class="invalid-feedback phone-feedback">
+        Please enter a valid 10-digit phone number
+    </div>
+    <button type="button" class="btn btn-link position-absolute end-0 top-0 mt-3 me-2 text-teal clear-phone">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+<div class="form-floating mb-4 position-relative">
+    <input type="text" class="form-control" id="city" name="city" placeholder="City"
+           pattern="[A-Za-z\s]{2,}">
+    <label for="city"><i class="fas fa-city me-2 text-teal"></i>City</label>
+    <div class="invalid-feedback city-feedback">
+        Please enter a valid city name (letters and spaces only)
+    </div>
+    <button type="button" class="btn btn-link position-absolute end-0 top-0 mt-3 me-2 text-teal clear-city">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+<div class="form-floating mb-4 position-relative">
+    <textarea class="form-control" id="address" name="address" placeholder="Full Address" 
+              style="height: 100px; resize: none;" maxlength="200"></textarea>
+    <label for="address"><i class="fas fa-map-marker-alt me-2 text-teal"></i>Full Address</label>
+    <div class="invalid-feedback address-feedback">
+        Please enter your complete address
+    </div>
+    <div class="position-absolute end-0 bottom-0 mb-2 me-2">
+        <small class="text-muted"><span id="address-counter">0</span>/200</small>
+    </div>
+</div>
+              
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">
+                  I agree to the <a href="#" class="text-teal">Terms of Service</a> and <a href="#" class="text-teal">Privacy Policy</a>
+                </label>
+                <div class="invalid-feedback">
+                  You must agree before submitting
+                </div>
+              </div>
+              
+              <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-teal-gradient btn-lg py-3">
+                  <i class="fas fa-user-plus me-2"></i> Create Account
+                </button>
+              </div>
+              
+              <div class="text-center mt-3">
+                <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-teal fw-semibold">Sign In</a></p>
+                <p class="small text-muted mt-2 mb-0">
+                  Note: Admin roles require verification. You'll receive an activation email.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  :root {
+    --teal: #007b5e;
+    --teal-dark: #064e3b;
+    --teal-light: #d1fae5;
+    --teal-gradient: linear-gradient(135deg, #007b5e 0%, #064e3b 100%);
+  }
+  
+  .bg-gradient-teal {
+    background: var(--teal-gradient);
+  }
+  
+  .text-teal {
+    color: var(--teal);
+  }
+  
+  .text-teal-dark {
+    color: var(--teal-dark);
+  }
+  
+  .text-light-green {
+    color: var(--teal-light);
+  }
+  
+  .btn-teal-gradient {
+    background: var(--teal-gradient);
+    color: white;
+    border: none;
+    transition: all 0.3s;
+  }
+  
+  .btn-teal-gradient:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.3);
+  }
+  
+  .btn-outline-teal {
+    color: var(--teal);
+    border-color: var(--teal);
+    white-space: nowrap; /* Prevent text wrapping in buttons */
+  }
+  
+  .btn-outline-teal:hover,
+  .btn-check:checked + .btn-outline-teal {
+    background: var(--teal);
+    color: white;
+  }
+  
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 94, 0.25);
+  }
+  
+  .card {
+    border-radius: 1rem;
+  }
+  
+  .role-selector .btn {
+    transition: all 0.2s;
+    flex: 1 1 auto; /* Allow buttons to grow and shrink as needed */
+  }
+
+  /* Added new styles for text overflow */
+  .text-wrap {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+</style>
+
+<script>
+  // Form validation
+  (function() {
+    'use strict'
+    
+    const forms = document.querySelectorAll('.needs-validation')
+    
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+  
+  // Toggle password visibility
+  document.querySelector('.toggle-password').addEventListener('click', function(e) {
+    const passwordInput = document.getElementById('password')
+    const icon = this.querySelector('i')
+    
+    if (passwordInput.type === 'password') {
+      passwordInput.type = 'text'
+      icon.classList.remove('fa-eye')
+      icon.classList.add('fa-eye-slash')
+    } else {
+      passwordInput.type = 'password'
+      icon.classList.remove('fa-eye-slash')
+      icon.classList.add('fa-eye')
+    }
+  })
+  
+  // Password strength feedback
+  document.getElementById('password').addEventListener('input', function() {
+    const feedback = document.querySelector('.password-feedback')
+    const value = this.value
+    
+    if (value.length > 0 && value.length < 8) {
+      feedback.textContent = 'Password must be at least 8 characters'
+    } else if (!/[A-Z]/.test(value)) {
+      feedback.textContent = 'Add at least one uppercase letter'
+    } else if (!/[a-z]/.test(value)) {
+      feedback.textContent = 'Add at least one lowercase letter'
+    } else if (!/\d/.test(value)) {
+      feedback.textContent = 'Add at least one number'
+    } else {
+      feedback.textContent = 'Password strength: Good'
+    }
+  })
+  // Clear phone field
+document.querySelectorAll('.clear-phone').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.getElementById('phone').value = '';
+    });
+});
+
+// Clear city field  
+document.querySelectorAll('.clear-city').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.getElementById('city').value = '';
+    });
+});
+
+// Address character counter
+document.getElementById('address').addEventListener('input', function() {
+    const counter = document.getElementById('address-counter');
+    counter.textContent = this.value.length;
+});
+</script>
+{% endblock %}

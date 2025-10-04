@@ -1,0 +1,18 @@
+<!-- templates/donation_history.html -->
+{% extends 'base.html' %}
+{% block title %}Donation History{% endblock %}
+{% block content %}
+<h2>Donation History</h2>
+<ul>
+    {% for donation in donations %}
+        <li>
+            <strong>{{ donation.food_item }}</strong><br>
+            Quantity: {{ donation.quantity }}<br>
+            Status: {{ donation.status }}<br>
+            Date: {{ donation.date }}
+        </li>
+    {% else %}
+        <li>No donations yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

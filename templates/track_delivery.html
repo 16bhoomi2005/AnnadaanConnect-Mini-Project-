@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Track Delivery | FeedConnect</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    #map {
+      height: 400px;
+      width: 90%;
+      margin: auto;
+    }
+    body {
+      text-align: center;
+      font-family: Arial;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🗺️ Track Food Pickup</h2>
+  <div id="map"></div>
+  <p>📍 Current Location: <span id="locationText">Loading...</span></p>
+
+  <button onclick="window.location.reload()">Refresh Location</button>
+  <button onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+
+  <script>
+    const map = L.map('map').setView([19.0760, 72.8777], 13); // Default to Mumbai
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    function updateLocation(lat, lng) {
+      L.marker([lat, lng]).addTo(map)
+        .bindPopup("📍 Food Pickup Location")
+        .openPopup();
+      map.setView([lat, lng], 15);
+      document.getElementById("locationText").innerText = `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+    }
+
+    // Example static location — can fetch from backend
+    const sampleLat = 19.0728;
+    const sampleLng = 72.8826;
+    updateLocation(sampleLat, sampleLng);
+  </script>
+
+</body>
+</html>

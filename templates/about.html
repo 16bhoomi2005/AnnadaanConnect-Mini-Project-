@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+{% block title %}About FeedConnect{% endblock %}
+
+{% block content %}
+<div class="about-page">
+  <!-- Hero Section -->
+  <section class="hero-section bg-gradient-teal text-white py-5">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+            <p class="lead mb-10">About Annadaan</p>
+          <p class="lead mb-4">
+            Bridging the gap between surplus food and those in need through technology and community.
+          </p>
+          <div class="d-flex gap-2 flex-wrap">
+  <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4">Join Us</a>
+  <a href="#impact" class="btn btn-outline-light btn-lg px-4">See Our Impact</a>
+</div></div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section py-5 bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 text-center">
+          <h2 class="fw-bold mb-4">Our Mission</h2>
+          <div class="mission-statement p-4 bg-white rounded shadow-sm mb-5">
+            <p class="fs-4">
+              "To create a world where no food goes to waste while people go hungry by connecting donors, NGOs, and volunteers through an efficient, transparent platform."
+            </p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="p-4 h-100 bg-white rounded shadow-sm">
+                <div class="icon-wrapper bg-teal-light text-teal-dark rounded-circle mb-3">
+                  <i class="fas fa-utensils fa-2x"></i>
+                </div>
+                <h3 class="h4">Reduce Waste</h3>
+                <p>We help restaurants and events redirect surplus food to those who need it most.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 h-100 bg-white rounded shadow-sm">
+                <div class="icon-wrapper bg-teal-light text-teal-dark rounded-circle mb-3">
+                  <i class="fas fa-hands-helping fa-2x"></i>
+                </div>
+                <h3 class="h4">Fight Hunger</h3>
+                <p>NGOs efficiently distribute food to vulnerable communities using our platform.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 h-100 bg-white rounded shadow-sm">
+                <div class="icon-wrapper bg-teal-light text-teal-dark rounded-circle mb-3">
+                  <i class="fas fa-users fa-2x"></i>
+                </div>
+                <h3 class="h4">Build Community</h3>
+                <p>We connect volunteers with meaningful opportunities to serve and make a difference.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works py-5">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+          <h2 class="fw-bold mb-3">How FeedConnect Works</h2>
+          <p class="lead">A simple three-step process to make food donation efficient and impactful.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step-card p-4 h-100 text-center">
+            <div class="step-number bg-teal text-white rounded-circle mb-3 mx-auto">1</div>
+            <h3 class="h4">Donors Post</h3>
+            <p>Restaurants and events report surplus food availability through our platform.</p>
+            <img src="{{ url_for('static', filename='images/step1.webp') }}" 
+                 alt="Donor posting food" 
+                 class="img-fluid rounded mt-3">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card p-4 h-100 text-center">
+            <div class="step-number bg-teal text-white rounded-circle mb-3 mx-auto">2</div>
+            <h3 class="h4">NGOs Claim</h3>
+            <p>Verified NGOs receive notifications and claim available donations.</p>
+            <img src="{{ url_for('static', filename='images/step2.webp') }}" 
+                 alt="NGO claiming food" 
+                 class="img-fluid rounded mt-3">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card p-4 h-100 text-center">
+            <div class="step-number bg-teal text-white rounded-circle mb-3 mx-auto">3</div>
+            <h3 class="h4">Volunteers Deliver</h3>
+            <p>Volunteers coordinate pickup and distribution to those in need.</p>
+            <img src="{{ url_for('static', filename='images/step3.webp') }}" 
+                 alt="Volunteer delivering" 
+                 class="img-fluid rounded mt-3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section id="impact" class="impact-section py-5 bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+          <h2 class="fw-bold mb-3">FeedConnect in Action</h2>
+          <p class="lead">See how our community is making a difference.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/donation1.jpeg') }}" 
+                 class="card-img-top" 
+                 alt="Community Meal Drive"
+                 style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <div class="badge bg-teal text-white mb-2">Success Story</div>
+              <h3 class="h5 card-title">Community Meal Drive</h3>
+              <p class="card-text">FeedConnect volunteers distributed over 1,200 meals to families in need at local shelters.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/donation2.webp') }}" 
+                 class="card-img-top" 
+                 alt="NGO Partnership"
+                 style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <div class="badge bg-teal text-white mb-2">Partnership</div>
+              <h3 class="h5 card-title">NGO Collaboration</h3>
+              <p class="card-text">Partnered with 15 local NGOs to expand our reach and serve more communities in need.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/donation3.jpg') }}" 
+                 class="card-img-top" 
+                 alt="Volunteer Effort"
+                 style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <div class="badge bg-teal text-white mb-2">Volunteer Spotlight</div>
+              <h3 class="h5 card-title">Volunteer Efforts</h3>
+              <p class="card-text">Our volunteers have contributed over 5,000 hours this year to food collection and distribution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section py-5 bg-gradient-teal text-white">
+    <div class="container py-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-3">
+          <div class="display-4 fw-bold">1,200+</div>
+          <p class="text-uppercase small">Meals Served Daily</p>
+        </div>
+        <div class="col-md-3">
+          <div class="display-4 fw-bold">85+</div>
+          <p class="text-uppercase small">Partner Restaurants</p>
+        </div>
+        <div class="col-md-3">
+          <div class="display-4 fw-bold">45+</div>
+          <p class="text-uppercase small">NGO Partners</p>
+        </div>
+        <div class="col-md-3">
+          <div class="display-4 fw-bold">500+</div>
+          <p class="text-uppercase small">Active Volunteers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-5">
+    <div class="container py-5 text-center">
+      <h2 class="fw-bold mb-4">Ready to Make a Difference?</h2>
+      <p class="lead mb-5">Join our growing community of donors, NGOs, and volunteers fighting hunger together.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url_for('register') }}" class="btn btn-teal-gradient btn-lg px-4">Sign Up Now</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-teal btn-lg px-4">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  :root {
+    --teal: #007b5e;
+    --teal-dark: #064e3b;
+    --teal-light: #d1fae5;
+    --teal-gradient: linear-gradient(135deg, #007b5e 0%, #064e3b 100%);
+  }
+  .bg-gradient-teal {
+    background: var(--teal-gradient);
+  }
+  .bg-teal-light {
+    background-color: var(--teal-light);
+  }
+  .text-teal {
+    color: var(--teal);
+  }
+  .text-teal-dark {
+    color: var(--teal-dark);
+  }
+  .btn-teal-gradient {
+    background: var(--teal-gradient);
+    color: white;
+    border: none;
+    transition: all 0.3s;
+  }
+  .btn-teal-gradient:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.3);
+  }
+  .btn-outline-teal {
+    color: var(--teal);
+    border-color: var(--teal);
+  }
+  .btn-outline-teal:hover {
+    background: var(--teal);
+    color: white;
+  }
+ .hero-section img {
+    filter: none !important;
+    backdrop-filter: none !important;
+}
+  .icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .step-number {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  .step-card {
+    border-radius: 10px;
+    transition: transform 0.3s;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  .mission-statement {
+    position: relative;
+    border-left: 4px solid var(--teal);
+  }
+  .mission-statement:before {
+    content: '"';
+    font-size: 4rem;
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    color: rgba(0,123,94,0.1);
+    font-family: serif;
+  }
+</style>
+{% endblock %}

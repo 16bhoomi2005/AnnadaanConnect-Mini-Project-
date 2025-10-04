@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset Link - FoodShare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+        .reset-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .reset-link {
+            background: #f8f9fa;
+            border: 2px dashed #007b5e;
+            border-radius: 10px;
+            padding: 15px;
+            word-break: break-all;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="reset-container">
+            <div class="text-center mb-4">
+                {% if email_sent %}
+                <div style="font-size: 3rem; color: #28a745;">✅</div>
+                <h2 style="color: #28a745;">Password Reset Link Sent</h2>
+                {% else %}
+                <div style="font-size: 3rem; color: #ffc107;">⚠️</div>
+                <h2 style="color: #ffc107;">Password Reset Link</h2>
+                {% endif %}
+            </div>
+            
+            <p>Hello <strong>{{ user_name }}</strong>,</p>
+            
+            {% if email_sent %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <strong>Email sent successfully!</strong> A password reset link has been sent to {{ user_email }}
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Email service temporarily unavailable.</strong> Please use the reset link below.
+            </div>
+            {% endif %}
+            
+            <p>Your password reset link:</p>
+            
+            <div class="reset-link">
+                <a href="{{ reset_url }}" id="resetLink" class="text-primary">{{ reset_url }}</a>
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Important:</strong> This link will expire in 1 hour. 
+                Click the link above to reset your password.
+            </div>
+            
+            <div class="mt-4">
+                <button onclick="copyToClipboard()" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-copy"></i> Copy Link
+                </button>
+                <a href="{{ reset_url }}" class="btn btn-success">
+                    <i class="fas fa-arrow-right"></i> Reset Password Now
+                </a>
+                <a href="/login" class="btn btn-secondary ms-2">
+                    <i class="fas fa-arrow-left"></i> Back to Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const link = document.getElementById('resetLink');
+            const textArea = document.createElement('textarea');
+            textArea.value = link.href;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('Reset link copied to clipboard!');
+        }
+    </script>
+</body>
+</html>
